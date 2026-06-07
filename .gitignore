@@ -1,0 +1,6 @@
+# File sistem OS
+.DS_Store
+Thumbs.db
+
+# Folder kerja lokal yang tidak perlu di-track
+references/
