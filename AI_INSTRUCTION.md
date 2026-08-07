@@ -72,11 +72,23 @@ Format komunikasi — Tidak ada emoji (kecuali user minta eksplisit). Tidak ada 
 
 Format CLAUDE.md harus menyertakan bagian ke-8:
 8. Aturan Penambahan Fitur Baru (Post-MVP)
-Jika semua step di PLANNING.md sudah [x] dan user meminta fitur baru:
+Jika semua step di PLANNING.md sudah [x] dan user meminta fitur baru, tentukan dulu jenis fiturnya.
+
+Jalur A - Fitur kode (default):
 1. Jangan langsung coding.
-2. Tambahkan step baru ke PLANNING.md — bagian PROGRESS dan DETAIL — mengikuti format yang sama.
+2. Tambahkan step baru ke PLANNING.md (bagian PROGRESS dan DETAIL) mengikuti format yang sama.
 3. Beritahu user bahwa step sudah ditambahkan ke PLANNING.md beserta nomornya.
 4. Berhenti di sini. Eksekusi dilakukan di sesi terpisah ketika user meminta "lanjutkan step N".
+
+Jalur B - Fitur berat-konten atau butuh eksplorasi desain (materi tertulis, kurikulum, panduan, halaman copy-heavy, atau layout yang perlu dirancang ulang sebelum coding):
+1. Jangan langsung coding dan jangan langsung menambah step.
+2. Bantu user mendefinisikan content contract: struktur data satu unit materi (contoh: Modul = judul, level, sections[] berisi heading, body, contoh[], tips[]).
+3. Arahkan user mengerjakan materi/desain di folder sub-project terpisah dengan menjalankan /subproject-init. Tujuannya: iterasi konten dilakukan tanpa memuat kode aplikasi (hemat token, fokus maksimal).
+4. Saat user kembali membawa handoff (prototype HTML on-theme + prompt serah-terima), perlakukan sebagai fitur baru: tambahkan step ke PLANNING.md lalu eksekusi di sesi terpisah. Saat eksekusi, konversi prototype dengan aturan: CSS variable ke token Tailwind THEME.md, pindahkan inline style ke class, normalkan deviasi piksel ke token THEME.md, ekstrak class semantik berulang menjadi komponen reusable, simpan materi sebagai data/MDX (bukan hardcode di JSX).
+
+Di CLAUDE.md hasil generate, tulis Jalur B ringkas (maksimal sekitar 8 baris) karena prosedur detail sudah ada di skill /subproject-init dan /subproject-handoff. Cukup sebutkan: deteksi fitur konten, definisikan content contract, arahkan ke /subproject-init, dan aturan konversi saat handoff.
+
+Catatan kosakata komponen: project menyimpan daftar nama komponen materi (satu section khusus di docs/architecture.md, atau file COMPONENTS.md ringan berisi nama + satu baris fungsi tiap komponen). Daftar ini diberikan ke sub-project saat /subproject-init agar materi baru memakai ulang komponen yang sudah ada, bukan membuat pola baru.
 
 Format PLANNING.md yang harus dihasilkan
 PLANNING.md dibagi menjadi dua bagian yang dipisahkan secara eksplisit.

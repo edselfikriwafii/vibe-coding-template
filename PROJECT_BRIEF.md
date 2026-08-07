@@ -45,6 +45,9 @@ Di mana aplikasi akan diakses pengguna?
 [ ] Web browser (laptop/desktop)
 [ ] Web browser (mobile/hp)
 [ ] Keduanya
+Apakah aplikasi akan punya banyak materi/konten tertulis (kurikulum, panduan, artikel, materi belajar)?
+[ ] Ya → fitur seperti ini paling efisien dikerjakan lewat sub-project terpisah
+[ ] Tidak
 Apakah ada kebutuhan khusus lain? (opsional, misal: upload file, pembayaran, notifikasi email):
 
 Fitur Utama

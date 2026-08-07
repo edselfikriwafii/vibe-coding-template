@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workflow Template Vibe Coding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #E04B3A;
+    --primary-hover: #C73D2E;
+    --secondary: #2E7D8C;
+    --background: #F5F0E4;
+    --surface: #FDFAF4;
+    --text-primary: #1A1A1A;
+    --text-secondary: #6B6355;
+    --border: #C9BC9E;
+    --success: #2E7D60;
+    --warning: #D97706;
+    --retro: 3px 3px 0px #C9BC9E;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; line-height: 1.2; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  strong { font-weight: 600; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.88em;
+  }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--border); padding: 60px 0 48px; position: relative; overflow: hidden; }
+  header::before {
+    content: ""; position: absolute; top: -60px; right: -50px;
+    width: 220px; height: 220px; border: 1px solid var(--border); border-radius: 50%; opacity: 0.5;
+  }
+  .eyebrow {
+    display: inline-block; background: var(--secondary); color: #fff;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 4px; box-shadow: var(--retro); margin-bottom: 20px;
+  }
+  header h1 { font-size: clamp(34px, 5vw, 50px); max-width: 18ch; }
+  header p.lead { margin-top: 18px; max-width: 64ch; color: var(--text-secondary); font-size: 17px; }
+  header .who {
+    margin-top: 22px; display: inline-flex; gap: 10px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: var(--retro); padding: 12px 16px; font-size: 14px; color: var(--text-secondary);
+  }
+  header .who b { color: var(--text-primary); }
+
+  /* Section */
+  section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  .sec-num {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: var(--primary);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  section > .wrap > h2 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 24px; }
+  .intro { color: var(--text-secondary); margin-bottom: 28px; max-width: 70ch; }
+
+  .grid { display: grid; gap: 18px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: var(--retro); padding: 22px 24px;
+  }
+  .card h3 { font-size: 19px; margin-bottom: 8px; }
+  .card p { color: var(--text-secondary); font-size: 15px; }
+
+  /* vs columns */
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; }
+  @media (max-width: 720px) { .vs { grid-template-columns: 1fr; } .vs .mid { display: none; } }
+  .vs .mid { display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; color: var(--primary); font-size: 22px; }
+
+  /* Token principles list */
+  ul.clean { list-style: none; }
+  ul.clean li {
+    padding: 12px 0 12px 26px; border-bottom: 1px dashed var(--border);
+    position: relative; color: var(--text-secondary);
+  }
+  ul.clean li:last-child { border-bottom: none; }
+  ul.clean li::before {
+    content: ""; position: absolute; left: 2px; top: 20px;
+    width: 8px; height: 8px; background: var(--primary); border-radius: 1px;
+  }
+  ul.clean li strong { color: var(--text-primary); }
+
+  /* Code block */
+  pre {
+    background: var(--text-primary); color: #F5F0E4; border-radius: 8px;
+    box-shadow: var(--retro); padding: 18px 20px; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.8;
+  }
+  pre .cmt { color: #9c917c; }
+
+  /* Flow steps */
+  .flow { counter-reset: step; }
+  .flow .step {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: var(--retro); padding: 20px 24px 20px 64px; margin-bottom: 14px; position: relative;
+  }
+  .flow .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 18px; top: 20px; width: 32px; height: 32px;
+    background: var(--primary); color: #fff; font-family: 'DM Serif Display', serif;
+    border-radius: 4px; box-shadow: var(--retro);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .flow .step h4 { font-size: 18px; margin-bottom: 4px; }
+  .flow .step p { color: var(--text-secondary); font-size: 15px; }
+  .flow .step .tag {
+    display: inline-block; margin-top: 8px; background: var(--background); border: 1px solid var(--border);
+    border-radius: 4px; padding: 2px 9px; font-size: 12.5px; color: var(--text-secondary);
+  }
+  .flow .step.branch { border-left: 3px solid var(--secondary); }
+  .flow .step.sub { border-left: 3px solid var(--primary); }
+  .arrow { text-align: center; color: var(--border); font-size: 18px; margin: -6px 0 8px; }
+
+  /* Where files live */
+  .loc { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 720px) { .loc { grid-template-columns: 1fr; } }
+  .loc .box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    box-shadow: var(--retro); padding: 20px 22px;
+  }
+  .loc .box .label {
+    display: inline-block; font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; color: #fff; padding: 4px 11px; border-radius: 4px; margin-bottom: 12px;
+  }
+  .loc .box.l1 .label { background: var(--text-secondary); }
+  .loc .box.l2 .label { background: var(--secondary); }
+  .loc .box.l3 .label { background: var(--primary); }
+  .loc .box.l4 .label { background: var(--success); }
+  .loc .box ul { list-style: none; }
+  .loc .box li { font-size: 14.5px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+  .loc .box li:last-child { border-bottom: none; }
+
+  /* Callout */
+  .callout {
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--primary);
+    border-radius: 0 8px 8px 0; box-shadow: var(--retro); padding: 18px 22px; margin-top: 4px;
+  }
+  .callout h3 { font-size: 18px; margin-bottom: 6px; }
+  .callout p { color: var(--text-secondary); font-size: 15px; }
+
+  footer { padding: 38px 0 56px; text-align: center; color: var(--text-secondary); font-size: 14px; }
+  footer .dot { color: var(--primary); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Panduan Penggunaan</span>
+    <h1>Workflow Template Vibe Coding</h1>
+    <p class="lead">Cara memakai template ini dari awal sampai akhir, termasuk kapan dan bagaimana memakai sub-project untuk fitur yang berat di konten atau perlu eksplorasi desain. Tujuan: output Claude maksimal, token seminimal mungkin.</p>
+    <div class="who">Dokumen ini untuk <b>kamu (manusia)</b>. Claude tidak perlu membacanya untuk bekerja - instruksi operasionalnya ada di skill dan di CLAUDE.md hasil generate.</div>
+  </div>
+</header>
+
+<!-- KONSEP -->
+<section>
+  <div class="wrap">
+    <p class="sec-num">01 - Konsep Inti</p>
+    <h2>Dua jenis pekerjaan, dua kebutuhan konteks</h2>
+    <p class="intro">Mencampur keduanya boros token dan memecah fokus. Maka pekerjaan editorial/desain dipindah ke folder sub-project yang nol konteks kode.</p>
+    <div class="vs">
+      <div class="card">
+        <h3>Engineering</h3>
+        <p>Kode, struktur database, rendering. Butuh konteks kodebase. Dikerjakan di <strong>main project</strong>.</p>
+      </div>
+      <div class="mid">vs</div>
+      <div class="card">
+        <h3>Editorial / Desain</h3>
+        <p>Menyusun materi, contoh, layout. Butuh keahlian domain, bukan kode. Dikerjakan di <strong>sub-project</strong>.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:18px;">
+      <h3>Kenapa folder terpisah</h3>
+      <p>Iterasi materi butuh banyak bolak-balik. Di folder tanpa konteks kode, iterasi yang mahal itu jadi murah. Hasilnya berupa HTML on-theme yang bisa dipreview langsung di browser, lalu diserahkan ke main project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TOKEN -->
+<section>
+  <div class="wrap">
+    <p class="sec-num">02 - Prinsip Hemat Token</p>
+    <h2>Kenapa alur ini murah</h2>
+    <ul class="clean">
+      <li><strong>Prosedur ada di skill (lazy-loaded), bukan di CLAUDE.md tiap sesi</strong> - hanya termuat saat dipanggil, biaya per-sesi nyaris nol.</li>
+      <li><strong>Sub-project nol konteks kodebase</strong> - iterasi editorial yang mahal jadi murah.</li>
+      <li><strong>Handoff berupa HTML padat</strong> - membawa konten, desain, dan pemetaan tema dalam satu file.</li>
+      <li><strong>Class semantik = kosakata komponen</strong> - main project menerjemahkan, bukan menafsirkan.</li>
+      <li><strong>Vocabulary konvergen antar fitur</strong> - sub-project berhenti menemukan ulang pola yang sama.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PASANG SKILL -->
+<section>
+  <div class="wrap">
+    <p class="sec-num">Sekali Saja</p>
+    <h2>Pasang skill</h2>
+    <p class="intro">Sumber skill dirawat di repo factory pada folder <code>skills/</code>. Pasang ke level user agar tersedia di semua project (main project maupun folder sub-project).</p>
+    <pre><span class="cmt"># dari dalam repo factory</span>
+cp -r skills/subproject-init    ~/.claude/skills/
+cp -r skills/subproject-handoff ~/.claude/skills/
+cp -r skills/architecture-view  ~/.claude/skills/
+
+<span class="cmt"># verifikasi: jalankan di sembarang folder, skill harus terdeteksi</span>
+/subproject-init</pre>
+    <p class="intro" style="margin-top:18px;"><strong>architecture-view</strong> mengubah docs/architecture.md jadi halaman HTML interaktif (diagram ter-render, bisa di-zoom, ada navigasi). Jalankan <code>/architecture-view</code> di main project saat ingin melihat struktur app/data secara visual, lalu buka docs/architecture.html dengan double-click.</p>
+  </div>
+</section>
+
+<!-- ALUR -->
+<section>
+  <div class="wrap">
+    <p class="sec-num">03 - Alur End-to-End</p>
+    <h2>Tujuh langkah</h2>
+    <div class="flow">
+      <div class="step">
+        <h4>Setup main project</h4>
+        <p>Isi PROJECT_BRIEF.md, beri ke Claude bersama AI_INSTRUCTION.md. Claude generate CLAUDE.md, PLANNING.md, THEME.md, .gitignore, references/.</p>
+      </div>
+      <div class="arrow">&darr;</div>
+      <div class="step">
+        <h4>Bangun MVP per step</h4>
+        <p>Satu sesi = satu step. Verifikasi tiap step di browser sebelum lanjut.</p>
+      </div>
+      <div class="arrow">&darr;</div>
+      <div class="step branch">
+        <h4>Minta fitur baru, Claude memilih jalur</h4>
+        <p>Fitur kode: Claude tambah step ke PLANNING.md, eksekusi di sesi terpisah. Fitur berat-konten / butuh desain: Claude tidak langsung coding, ia bantu definisikan content contract lalu arahkan ke sub-project.</p>
+        <span class="tag">cabang otomatis di CLAUDE.md bagian 8</span>
+      </div>
+      <div class="arrow">&darr;</div>
+      <div class="step sub">
+        <h4>Init sub-project</h4>
+        <p>Buka folder kosong (sibling main project). Jalankan perintah berikut, skill akan minta THEME.md, content contract, dan nama komponen yang sudah ada. Hasil: CLAUDE.md editorial + prototype/_template.html yang langsung previewable.</p>
+        <span class="tag">/subproject-init</span>
+      </div>
+      <div class="arrow">&darr;</div>
+      <div class="step sub">
+        <h4>Authoring di sub-project</h4>
+        <p>Diskusi materi dan tulis prototype sebagai HTML mandiri. Buka file di browser untuk preview, tanpa build. Satu blok style dari token THEME.md, tanpa inline style, class semantik = nama komponen.</p>
+      </div>
+      <div class="arrow">&darr;</div>
+      <div class="step sub">
+        <h4>Handoff ke main project</h4>
+        <p>Saat materi siap, jalankan perintah berikut di sub-project. Skill menghasilkan satu paket: prompt siap-paste, daftar file untuk dilampirkan, daftar komponen baru, dan aturan konversi.</p>
+        <span class="tag">/subproject-handoff</span>
+      </div>
+      <div class="arrow">&darr;</div>
+      <div class="step">
+        <h4>Main project konsumsi handoff</h4>
+        <p>Di sesi main project yang bersih, paste prompt dan lampirkan HTML. Claude menambah step ke PLANNING.md dulu, lalu konversi HTML ke komponen + materi sebagai data, normalkan ke token THEME.md, verifikasi di browser.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DI MANA FILE TINGGAL -->
+<section>
+  <div class="wrap">
+    <p class="sec-num">04 - Peta File</p>
+    <h2>Apa tinggal di mana</h2>
+    <p class="intro">Project baru tidak perlu menyalin dokumen ini. Yang wajib ada agar workflow jalan di project baru hanyalah skill yang terpasang global.</p>
+    <div class="loc">
+      <div class="box l1">
+        <span class="label">Factory ini saja</span>
+        <ul>
+          <li>WORKFLOW.html (dokumen ini)</li>
+          <li>skills/ (sumber skill)</li>
+          <li>memory/ + MEMORY.md</li>
+          <li>CLAUDE.md factory</li>
+        </ul>
+      </div>
+      <div class="box l2">
+        <span class="label">Dibawa ke project baru</span>
+        <ul>
+          <li>AI_INSTRUCTION.md</li>
+          <li>PROJECT_BRIEF.md</li>
+        </ul>
+      </div>
+      <div class="box l3">
+        <span class="label">Digenerate di project baru</span>
+        <ul>
+          <li>CLAUDE.md (dengan cabang bagian 8)</li>
+          <li>PLANNING.md</li>
+          <li>THEME.md</li>
+          <li>.gitignore, references/</li>
+        </ul>
+      </div>
+      <div class="box l4">
+        <span class="label">Dipasang global sekali</span>
+        <ul>
+          <li>subproject-init</li>
+          <li>subproject-handoff</li>
+          <li>architecture-view</li>
+          <li><span style="color:var(--text-secondary)">di ~/.claude/skills/</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MASUK VS TIDAK -->
+<section>
+  <div class="wrap">
+    <p class="sec-num">05 - Isi Sub-Project</p>
+    <h2>Apa masuk, apa tidak</h2>
+    <div class="grid grid-2">
+      <div class="card" style="border-left:3px solid var(--success);">
+        <h3>Masuk (efisien)</h3>
+        <ul class="clean">
+          <li>THEME.md (token desain)</li>
+          <li>Content contract (struktur materi)</li>
+          <li>CLAUDE.md editorial mini</li>
+          <li>Nama kosakata komponen</li>
+          <li>Satu HTML referensi bila ada pola visual baru</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--primary);">
+        <h3>Tidak boleh masuk</h3>
+        <ul class="clean">
+          <li>Kode backend / API / database</li>
+          <li>Implementasi komponen main project (cukup namanya)</li>
+          <li>PLANNING.md / architecture.md main project</li>
+          <li>File .env / secret apa pun</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EFEK & CATATAN -->
+<section>
+  <div class="wrap">
+    <p class="sec-num">06 - Catatan</p>
+    <h2>Efek jangka panjang &amp; drift</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Vocabulary konvergen</h3>
+        <p>Setelah beberapa fitur, kosakata komponen stabil. Sub-project berhenti menemukan ulang class yang sama, main project tinggal mengisi materi baru ke komponen yang sudah ada. Alur ini makin hemat token seiring bertambahnya konten.</p>
+      </div>
+      <div class="card">
+        <h3>Drift THEME.md</h3>
+        <p>Bila prototype menyimpang dari token (mis. shadow 5px vs 4px), itu dinormalkan saat konversi di main project. Tetap usahakan pakai token THEME.md persis agar minim koreksi. Sub-project adalah folder kerja, tidak perlu di-deploy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Workflow Template Vibe Coding <span class="dot">&middot;</span> Panduan untuk manusia <span class="dot">&middot;</span> Sumber operasional: skill + CLAUDE.md bagian 8
+  </div>
+</footer>
+
+</body>
+</html>

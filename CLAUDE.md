@@ -1,12 +1,12 @@
 # CLAUDE.md — Repo Template Vibe Coding
 
 ## Tentang Repo
-Repo ini adalah "pabrik template", bukan aplikasi. Produk yang dikembangkan di sini adalah dua file template: [AI_INSTRUCTION.md](AI_INSTRUCTION.md) dan [PROJECT_BRIEF.md](PROJECT_BRIEF.md). Tujuannya menyempurnakan template agar setiap project baru yang di-generate Claude punya setup yang konsisten dan berkualitas.
+Repo ini adalah "pabrik template", bukan aplikasi. Produk yang dikembangkan di sini adalah template setup project: [AI_INSTRUCTION.md](AI_INSTRUCTION.md), [PROJECT_BRIEF.md](PROJECT_BRIEF.md), [WORKFLOW.html](WORKFLOW.html), dan folder [skills/](skills/) (skill sub-project). Tujuannya menyempurnakan template agar setiap project baru yang di-generate Claude punya setup yang konsisten dan berkualitas.
 
 ## Tiga Pilar (setara Claude Projects)
 - Instructions = file ini, dibaca otomatis tiap awal sesi.
 - Memory = folder memory/ + MEMORY.md, menyimpan rationale desain template antar sesi.
-- Files = [AI_INSTRUCTION.md](AI_INSTRUCTION.md) dan [PROJECT_BRIEF.md](PROJECT_BRIEF.md) sebagai sumber kebenaran template.
+- Files = [AI_INSTRUCTION.md](AI_INSTRUCTION.md), [PROJECT_BRIEF.md](PROJECT_BRIEF.md), [WORKFLOW.html](WORKFLOW.html), dan [skills/](skills/) sebagai sumber kebenaran template. Skill di skills/ adalah sumber; salinan aktif dipasang user ke ~/.claude/skills/ (lihat WORKFLOW.html). WORKFLOW.html sengaja HTML (dokumen visual untuk manusia, bukan dibaca AI untuk eksekusi).
 
 ## Aturan Auto-Update (inti repo ini)
 Ketika sebuah perbaikan template disepakati dalam chat:
