@@ -41,10 +41,12 @@ Isi docs/architecture.md:
 
 Gambaran besar (diagram Mermaid perjalanan user end-to-end)
 Satu section per fitur/alur utama (penjelasan singkat, file terlibat, diagram Mermaid hubungan antar file)
-Struktur database (ER diagram Mermaid)
+Struktur database (ER diagram Mermaid). Setiap tabel diberi satu kalimat plain-language: apa yang disimpan dan terhubung ke tabel mana. Tujuannya user awam paham struktur data tanpa harus membaca diagram.
 Struktur folder lengkap
 
 Diorganisasi berdasarkan alur fitur, bukan urutan step. Ditulis dalam bahasa yang mudah dipahami orang non-teknis. Bahasa mengikuti preferensi di PROJECT_BRIEF.md.
+
+Tampilan interaktif: docs/architecture.md tetap satu-satunya sumber kebenaran (markdown, dibaca dan diupdate AI). User awam bisa melihatnya sebagai halaman HTML interaktif (diagram Mermaid ter-render, bisa di-zoom, ada sidebar navigasi, section bisa dilipat) dengan menjalankan /architecture-view. Skill itu men-generate docs/architecture.html yang disposable (di-generate ulang dari .md, di-gitignore) - jangan pernah mengedit .html itu manual. Di CLAUDE.md hasil generate bagian 3, sertakan satu baris yang memberi tahu user perintah /architecture-view ini.
 4. Aturan Konfirmasi
 Wajib tanya konfirmasi sebelum:
 
@@ -170,4 +172,5 @@ Sertakan minimal:
 references/
 node_modules/
 folder build output yang relevan dengan tech stack yang dipilih
+docs/architecture.html (halaman interaktif yang digenerate /architecture-view, disposable)
 file sistem OS (.DS_Store, Thumbs.db, dll.)
